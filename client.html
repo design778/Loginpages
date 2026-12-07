@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Client login | Infiniti Rewardz</title>
+  <meta name="description" content="Browse Infiniti Rewardz gifts and log in to redeem your points.">
+  <meta name="theme-color" content="#0b2c28">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="client.css">
+</head>
+<body>
+  <header class="site-head">
+    <a class="brand" href="client.html">
+      <img src="assets/emblem.svg" width="1460" height="764" alt="">
+      <span>Infiniti Rewardz</span>
+    </a>
+    <p class="head-points" data-when="in" hidden><strong data-balance></strong> points</p>
+    <a class="head-link" data-when="out" href="index.html">Admin login</a>
+  </header>
+
+  <main>
+    <section class="stage">
+      <!-- Rewards travel along the infinity path. They repeat the catalogue below, so screen readers skip them. -->
+      <div class="orbit" aria-hidden="true">
+        <svg class="track"><path class="track-glow"/><path class="track-line"/></svg>
+        <p class="lobe lobe-left">Earn<br>points</p>
+        <p class="lobe lobe-right">Enjoy<br>rewards</p>
+        <div class="riders"></div>
+      </div>
+
+      <div class="card">
+        <form id="login" data-when="out" novalidate>
+          <h1>Log in to your rewards</h1>
+          <p class="lead">Your points are ready to spend.</p>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="username" inputmode="email" aria-describedby="email-error">
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="with-action">
+              <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error">
+              <button class="show" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="error" id="password-error"></p>
+          </div>
+          <p class="status" role="status"></p>
+          <button class="btn gold" type="submit" disabled>Log In</button>
+          <div class="links">
+            <button class="link" type="button" id="use-demo">Use demo account</button>
+            <button class="link" type="button" id="forgot">Forgot Password?</button>
+          </div>
+        </form>
+
+        <form id="reset" novalidate hidden>
+          <h2>Reset your password</h2>
+          <p class="lead">We'll email you a reset link.</p>
+          <div class="field">
+            <label for="reset-email">Email Address</label>
+            <input id="reset-email" name="email" type="email" autocomplete="username" inputmode="email" aria-describedby="reset-email-error">
+            <p class="error" id="reset-email-error"></p>
+          </div>
+          <p class="status" role="status"></p>
+          <button class="btn gold" type="submit" disabled>Send Reset Link</button>
+          <div class="links"><button class="link" type="button" id="back">Back to login</button></div>
+        </form>
+
+        <div class="welcome" data-when="in" tabindex="-1" hidden>
+          <h2>Welcome back</h2>
+          <p class="lead account"></p>
+          <p class="balance"><strong data-balance></strong> points to spend</p>
+          <a class="btn gold" href="#rewards">Choose a reward</a>
+          <div class="links"><button class="link" type="button" id="logout">Log out</button></div>
+        </div>
+      </div>
+
+      <button class="motion" type="button">Pause motion</button>
+    </section>
+
+    <section class="catalogue" id="rewards" aria-labelledby="rewards-title">
+      <div class="catalogue-head">
+        <h2 id="rewards-title">Pick your reward</h2>
+        <div class="filters" role="group" aria-label="Filter rewards"></div>
+      </div>
+      <ul class="products"></ul>
+      <p class="announce" role="status"></p>
+    </section>
+  </main>
+
+  <footer>Copyright 2026 © infinitirewardz. Sample rewards and points, for demo only.</footer>
+
+  <!-- The submit buttons stay off until the script loads, so details are never sent in the page address -->
+  <script>
+    function fileMissing(script) {
+      const status = document.querySelector(".status");
+      status.textContent = "Login can't start because " + script.getAttribute("src") + " didn't load. Check that it was uploaded next to client.html.";
+      status.classList.add("is-error");
+    }
+  </script>
+  <script src="client.js" onerror="fileMissing(this)"></script>
+</body>
+</html>
