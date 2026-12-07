@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="black">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Client login | Infiniti Rewardz</title>
   <meta name="description" content="Browse Infiniti Rewardz gifts and log in to redeem your points.">
-  <meta name="theme-color" content="#0b2c28">
+  <meta name="theme-color" content="#14100a">
+  <script>
+    // Apply the chosen colour theme before the page is drawn
+    try { document.documentElement.dataset.theme = localStorage.getItem("infinitirewardz.theme") || "black"; } catch (e) { /* storage blocked */ }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,20 +17,43 @@
   <link rel="stylesheet" href="client.css">
 </head>
 <body>
+  <!-- For design review: delete this nav once a design is approved -->
+  <nav class="switch" aria-label="Client login design">
+    <span>Client login design</span>
+    <a href="client.html" aria-current="page">1. Ribbon</a>
+    <a href="client-showcase.html">2. Showcase</a>
+  </nav>
+
   <header class="site-head">
-    <a class="brand" href="client.html">
-      <img src="assets/emblem.svg" width="1460" height="764" alt="">
+    <a class="brand" href="client.html" aria-label="Infiniti Rewardz home">
+      <img src="assets/emblem-flow.svg" width="1460" height="764" alt="">
       <span>Infiniti Rewardz</span>
     </a>
-    <p class="head-points" data-when="in" hidden><strong data-balance></strong> points</p>
-    <a class="head-link" data-when="out" href="index.html">Admin login</a>
+    <nav aria-label="Main">
+      <a class="head-link to-rewards" href="#rewards">Rewards</a>
+      <a class="head-link" data-when="out" href="index.html">Admin login</a>
+      <p class="head-points" data-when="in" hidden><strong data-balance></strong> points</p>
+    </nav>
   </header>
 
   <main>
     <section class="stage">
-      <!-- Rewards travel along the infinity path. They repeat the catalogue below, so screen readers skip them. -->
+      <div class="spotlight" aria-hidden="true"></div>
+
+      <!-- Rewards travel along the infinity ribbon and can be dragged. They repeat the catalogue below, so screen readers skip them. -->
       <div class="orbit" aria-hidden="true">
-        <svg class="track"><path class="track-glow"/><path class="track-line"/></svg>
+        <svg class="track">
+          <defs>
+            <linearGradient id="ribbon-gold" x1="0" y1="0" x2="1" y2=".25">
+              <stop offset="0" stop-color="#8f5a10"/><stop offset=".13" stop-color="#e9c65c"/>
+              <stop offset=".28" stop-color="#b57d1a"/><stop offset=".42" stop-color="#f3da78"/>
+              <stop offset=".58" stop-color="#a86c12"/><stop offset=".74" stop-color="#f7e48c"/>
+              <stop offset=".88" stop-color="#c08a22"/><stop offset="1" stop-color="#8f5a10"/>
+            </linearGradient>
+          </defs>
+          <path class="track-shadow"/><path class="track-edge"/><path class="track-gold"/><path class="track-shine"/>
+          <g class="track-flow"><path/><path/><path/><path/></g>
+        </svg>
         <p class="lobe lobe-left">Earn<br>points</p>
         <p class="lobe lobe-right">Enjoy<br>rewards</p>
         <div class="riders"></div>
@@ -45,7 +72,13 @@
             <label for="password">Password</label>
             <div class="with-action">
               <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error">
-              <button class="show" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+              <button class="show" type="button" aria-label="Show password" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path class="slash" d="M4 4l16 16"/>
+                </svg>
+              </button>
             </div>
             <p class="error" id="password-error"></p>
           </div>
@@ -72,27 +105,69 @@
 
         <div class="welcome" data-when="in" tabindex="-1" hidden>
           <h2>Welcome back</h2>
-          <p class="lead account"></p>
-          <p class="balance"><strong data-balance></strong> points to spend</p>
+          <div class="member">
+            <img src="assets/emblem.svg" width="1460" height="764" alt="">
+            <p class="balance"><strong data-balance></strong> points to spend</p>
+            <p class="account"></p>
+          </div>
           <a class="btn gold" href="#rewards">Choose a reward</a>
           <div class="links"><button class="link" type="button" id="logout">Log out</button></div>
         </div>
       </div>
 
-      <button class="motion" type="button">Pause motion</button>
+      <div class="stage-tools">
+        <!-- For design review: delete this fieldset once a theme is approved -->
+        <fieldset class="themes">
+          <legend>Colour theme</legend>
+          <label title="Black and gold"><input type="radio" name="theme" value="black"><span style="--a:#2b2111;--b:#d9b245">Black and gold</span></label>
+          <label title="Royal navy"><input type="radio" name="theme" value="navy"><span style="--a:#17376b;--b:#d9b245">Royal navy</span></label>
+          <label title="Burgundy"><input type="radio" name="theme" value="wine"><span style="--a:#6a1c31;--b:#d9b245">Burgundy</span></label>
+          <label title="Emerald"><input type="radio" name="theme" value="emerald"><span style="--a:#14524a;--b:#d9b245">Emerald</span></label>
+        </fieldset>
+        <button class="motion" type="button">Pause motion</button>
+      </div>
     </section>
 
     <section class="catalogue" id="rewards" aria-labelledby="rewards-title">
       <div class="catalogue-head">
         <h2 id="rewards-title">Pick your reward</h2>
-        <div class="filters" role="group" aria-label="Filter rewards"></div>
+        <label class="sort">Sort by
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="low">Points: low to high</option>
+            <option value="high">Points: high to low</option>
+          </select>
+        </label>
       </div>
+      <div class="filters" role="group" aria-label="Filter rewards"></div>
       <ul class="products"></ul>
+      <p class="nothing" hidden>Nothing saved yet. Tap the heart on a reward to keep it here.</p>
       <p class="announce" role="status"></p>
     </section>
   </main>
 
-  <footer>Copyright 2026 © infinitirewardz. Sample rewards and points, for demo only.</footer>
+  <footer>
+    <div class="foot-inner">
+      <img src="assets/emblem.svg" width="1460" height="764" alt="Infiniti Rewardz">
+      <p>Copyright 2026 © infinitirewardz. All rights reserved.<br>Sample rewards and points, for demo only.</p>
+      <a href="index.html">Admin login</a>
+    </div>
+  </footer>
+
+  <dialog class="quick" aria-labelledby="quick-name">
+    <button class="quick-close" type="button" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="quick-well"><img width="480" height="480" alt=""></div>
+    <div class="quick-body">
+      <h2 id="quick-name"></h2>
+      <p class="quick-price"></p>
+      <p class="quick-about"></p>
+      <div class="afford" data-when="in" hidden>
+        <div class="meter"><span></span></div>
+        <p role="status"></p>
+      </div>
+      <button class="btn redeem" type="button"></button>
+    </div>
+  </dialog>
 
   <!-- The submit buttons stay off until the script loads, so details are never sent in the page address -->
   <script>

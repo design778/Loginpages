@@ -19,7 +19,14 @@ To log out, open the **Master** menu at the top right of the dashboard and choos
 
 ## Client demo login
 
-Open `client.html`, or click **Client login** on the admin login page.
+There are two client login designs. **Please choose one.** Open either file and use the switch at the top of the page to change between them:
+
+| Design | File | What it looks like |
+|---|---|---|
+| 1. Infinity ribbon | `client.html` | Rewards move along a gold ribbon around the login, with the full catalogue below |
+| 2. Product showcase | `client-showcase.html` | One reward at a time in sharp focus, with the others blurred, beside a simple login |
+
+**Client login** on the admin login page opens design 1. Both designs use the same demo login. After login, design 2 opens the rewards catalogue in `client.html`, so keep that file even if design 2 is chosen.
 
 | Field | Enter |
 |---|---|
@@ -30,9 +37,16 @@ The demo client has 12,500 points. Anyone can browse the rewards, but redeeming 
 
 ## What to review
 
-**Client page**
-- Rewards moving along the infinity path behind the login form
-- Catalogue of 14 rewards with category filters
+**Client login, design 2 (`client-showcase.html`)**
+- Rewards coming into focus one after another, with the backdrop colour changing to suit each one
+- Previous, pause and next buttons, swiping, and clicking a blurred reward to bring it forward
+- Login, Forgot Password and the welcome screen with the points balance
+
+**Client page, design 1 (`client.html`)**
+- **Colour theme, please choose one:** black and gold (recommended, matches the admin pages), royal navy, burgundy or emerald. Use the circles at the bottom of the first screen.
+- Rewards moving along the gold infinity ribbon, which can be dragged to spin it
+- Catalogue of 14 rewards with category filters, sorting and saved rewards (the heart button)
+- Quick view, opened by clicking a picture
 - Redeeming a reward, undoing it, and the message when there are not enough points
 - Layout on a computer, tablet and phone
 
@@ -56,12 +70,14 @@ The demo client has 12,500 points. Anyone can browse the rewards, but redeeming 
 - **Numbers:** the totals, all-time order status and store figures match the current dashboard screenshot. The other filter periods use sample or repeated figures. The revenue chart is estimated from the screenshot.
 - **Rewards:** the products, pictures and point prices on the client page are samples.
 - **Menu pages:** only Dashboard is built. The other menu items open a placeholder page, and the submenu names are suggestions.
-- **Logo:** it was redrawn from a screenshot. Please compare it with the official logo, or supply the original SVG to replace `assets/logo.svg` and `assets/emblem.svg`.
+- **Logo:** it was redrawn from a screenshot. Please compare it with the official logo, or supply the original SVG to replace `assets/logo.svg`, `assets/emblem.svg` and `assets/emblem-flow.svg`. The flowing light is built into `logo.svg` and `emblem-flow.svg`, so it would need to be added to the new files.
 
 ## Needed before launch
 
-1. Connect login, mobile codes and password reset to the server (`api` in `script.js` and `client.js`).
-2. Remove the demo details from `script.js` and `client.js`, the demo buttons from `index.html` and `client.html`, and the login tables in this file.
-3. Have the server check the login on every request, in place of the demo sessions in `session.js` and `client.js`. Points and redemptions must also be checked on the server.
-4. Load real figures into the dashboard (`data` in `dashboard.js`) and real rewards into the client page (`products` in `client.js`).
-5. Build the remaining menu pages.
+1. Choose the client login design, then delete the `switch` nav from `client.html` and `client-showcase.html` (and set `--bar` to `0px` in `client-showcase.html`). If it is design 2, point the **Client login** link in `index.html` to `client-showcase.html`, and apply steps 3 to 6 below to that file too.
+2. Choose the client page theme. Set its name in `data-theme` and in the small theme script at the top of `client.html`, then delete the `themes` fieldset.
+3. Connect login, mobile codes and password reset to the server (`api` in `script.js` and `client.js`).
+4. Remove the demo details from `script.js` and `client.js`, the demo buttons from `index.html` and `client.html`, and the login tables in this file.
+5. Have the server check the login on every request, in place of the demo sessions in `session.js` and `client.js`. Points and redemptions must also be checked on the server.
+6. Load real figures into the dashboard (`data` in `dashboard.js`) and real rewards into the client page (`products` in `client.js`).
+7. Build the remaining menu pages.

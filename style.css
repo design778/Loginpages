@@ -19,6 +19,8 @@ html { overflow-x: hidden; overflow-y: auto; background: var(--page); }
 
 body {
   margin: 0;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
   position: relative;
@@ -42,8 +44,7 @@ body {
 /* ---------- Layout: stacked by default, side by side when there is room ---------- */
 .layout {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  flex: 1 0 auto;
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
@@ -64,6 +65,9 @@ body {
   height: auto;
   filter: drop-shadow(0 22px 20px rgb(120 84 20 / .13));
 }
+/* ---------- Footer ---------- */
+.site-foot { position: relative; padding: 4px 16px max(16px, env(safe-area-inset-bottom)); color: var(--muted); font-size: .875rem; text-align: center; }
+
 /* ---------- Card ---------- */
 .card-wrap { position: relative; width: 100%; max-width: 440px; }
 

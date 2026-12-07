@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<!-- Client login, design 2: product showcase. Styles and script are all in this file; only the pictures are in assets/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Client login | Infiniti Rewardz</title>
+  <meta name="description" content="Log in to Infiniti Rewardz and spend your points.">
+  <meta name="theme-color" content="#fffdf8">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bar: 48px; /* height of the design switch */
+      --ink: #1f1b13;
+      --muted: #5c5444;
+      --gold: #c9a24d;
+      --gold-text: #6b4a09;
+      --line: #cdbf9f;
+      --page: #fffdf8;
+      --error: #98170f;
+      --success: #17523a;
+      --display: "Marcellus", "Palatino Linotype", Georgia, serif;
+      --move: 1.2s cubic-bezier(.6, 0, .15, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 16px/1.5 "Public Sans", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, p { margin: 0; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :is(a, button):focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; }
+    .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---------- Design switch, for review only (same as in client.css) ---------- */
+    .switch { display: flex; align-items: center; justify-content: center; gap: 4px; height: var(--bar); background: #fffdf8; color: #5c5444; font-size: .875rem; white-space: nowrap; }
+    .switch span { margin-right: 10px; }
+    .switch a { display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px; color: #1f1b13; font-weight: 600; text-decoration: none; }
+    .switch a:hover { background: #f3ead4; }
+    .switch a[aria-current] { background: #1f1b13; color: #f8e2a0; }
+    .switch a:focus-visible { outline: 3px solid #6b4a09; outline-offset: 1px; }
+    @media (max-width: 479px) { .switch span { display: none; } }
+
+    /* ---------- Showcase ---------- */
+    .stage {
+      container-type: size;
+      position: relative;
+      height: clamp(300px, 46vh, 420px);
+      overflow: hidden;
+      background-color: #dda88d; /* changes with each product */
+      transition: background-color var(--move);
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .stage::before { /* studio light on the wall, soft shade on the floor */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(62% 58% at 50% 36%, rgb(255 255 255 / .62), transparent),
+        linear-gradient(transparent 62%, rgb(70 40 10 / .1));
+    }
+
+    /* Each product travels from the distance, into focus, then past the camera */
+    .product {
+      --size: min(58cqh, 62cqw, 560px);
+      position: absolute;
+      left: 50%;
+      top: 41cqh;
+      width: var(--size);
+      height: var(--size);
+      margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+      transition: transform var(--move), filter var(--move), opacity var(--move);
+      will-change: transform, filter;
+    }
+    .product::before { /* shadow on the floor */
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 81%;
+      height: 15%;
+      background: radial-gradient(closest-side, rgb(50 28 6 / .42), transparent);
+    }
+    .product img { position: relative; display: block; width: 100%; height: 100%; pointer-events: none; }
+    .product[data-slot="0"] { z-index: 2; }
+    .product[data-slot="1"] { z-index: 1; transform: translate(37cqw, 9%) scale(.54); filter: blur(9px); opacity: .9; cursor: pointer; }
+    .product[data-slot="-1"] { z-index: 3; transform: translate(-60cqw, 5%) scale(1.3); filter: blur(13px); opacity: .9; cursor: pointer; }
+    .product[data-slot="2"] { z-index: 0; transform: translate(58cqw, 10%) scale(.4); filter: blur(16px); opacity: 0; pointer-events: none; }
+    .product[data-slot="-2"] { z-index: 3; transform: translate(-105cqw, 5%) scale(1.6); filter: blur(18px); opacity: 0; pointer-events: none; }
+
+    .caption {
+      position: absolute;
+      inset: auto 20px 30px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .caption-text { transition: opacity .35s, transform .35s; }
+    .caption-text.is-changing { opacity: 0; transform: translateY(8px); }
+    .name { font: 400 clamp(1.5rem, 5.4cqw, 3.25rem)/1.1 var(--display); }
+    .points { margin-top: 4px; font-size: 1.0625rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .controls { display: flex; gap: 8px; pointer-events: auto; }
+    .controls button {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgb(255 255 255 / .6);
+      transition: background-color .2s;
+    }
+    .controls button:hover { background: #fff; }
+    .ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2; transform: rotate(-90deg); }
+    .ring circle { stroke-dasharray: 100; stroke-dashoffset: 100; }
+    .toggle .play, .toggle.is-paused .pause { display: none; }
+    .toggle.is-paused .play { display: block; }
+
+    /* Short stage: name on the left, buttons on the right */
+    @container (max-height: 459px) {
+      .product { --size: min(68cqh, 66cqw); top: 40cqh; }
+      .caption { inset: auto 16px 14px; flex-direction: row; justify-content: space-between; gap: 12px; text-align: left; }
+      .name { font-size: 1.5rem; }
+      .points { margin-top: 0; font-size: 1rem; }
+      .controls { gap: 6px; }
+      .controls button { width: 44px; height: 44px; }
+    }
+
+    /* ---------- Login ---------- */
+    .panel { display: flex; flex-direction: column; padding: 28px 22px max(20px, env(safe-area-inset-bottom)); }
+    .panel-main { width: 100%; max-width: 372px; margin: auto; }
+    .logo { display: block; width: 104px; height: auto; margin: 0 auto 26px; }
+    .panel :is(h1, h2) { font: 400 1.875rem/1.15 var(--display); text-align: center; text-wrap: balance; }
+    .lead { margin: 8px 0 26px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 500; }
+    .field input {
+      display: block;
+      width: 100%;
+      height: 52px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field input:hover { border-color: var(--gold); }
+    .field input:focus { outline: none; border-color: var(--gold-text); box-shadow: 0 0 0 3px rgb(201 162 77 / .3); }
+    .field input[aria-invalid="true"] { border-color: var(--error); }
+    .field input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: inset 0 0 0 60px #fbf4e1; }
+    .field input::-ms-reveal { display: none; }
+    .with-action { position: relative; }
+    .with-action input { padding-right: 56px; }
+    .show { position: absolute; right: 4px; top: 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); }
+    .show:hover { color: var(--gold-text); }
+    .show[aria-pressed="false"] .slash { display: none; }
+    .error { margin-top: 6px; color: var(--error); font-size: .9375rem; }
+    .status { margin-bottom: 14px; color: var(--success); font-weight: 500; }
+    .status.is-error { color: var(--error); }
+    :is(.error, .status):empty { display: none; }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #f8e2a0;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color .2s;
+    }
+    .btn:hover { background: #3a3020; }
+    .btn:disabled { opacity: .7; cursor: not-allowed; }
+    .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: 8px; }
+    .links.is-single { justify-content: center; }
+    .link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--gold-text); font-size: .9375rem; font-weight: 600; }
+    .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .welcome { text-align: center; }
+    .welcome:focus { outline: none; }
+    .balance { font: 400 4rem/1.1 var(--display); }
+
+    footer { margin-top: 28px; color: var(--muted); font-size: .875rem; text-align: center; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-text); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ---------- Side by side: computers, landscape tablets, phones held sideways ---------- */
+    @media (min-width: 860px), (min-width: 640px) and (max-height: 500px) {
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 36vw, 540px); }
+      .stage { position: sticky; top: 0; height: calc(100vh - var(--bar)); }
+      .panel { min-height: calc(100vh - var(--bar)); padding-inline: clamp(22px, 3vw, 48px); }
+    }
+    @media (min-width: 860px) and (min-height: 760px) {
+      .logo { width: 132px; margin-bottom: 36px; }
+      .panel :is(h1, h2) { font-size: 2.125rem; }
+    }
+
+    @media (min-width: 860px) and (max-height: 699px) { /* short laptop screens */
+      .panel { padding-block: 18px 14px; }
+      .logo { width: 88px; margin-bottom: 16px; }
+      .lead { margin: 4px 0 16px; }
+      .btn { margin-top: 18px; }
+      footer { margin-top: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- For design review: once a design is approved, delete this nav and set --bar to 0px in the styles above -->
+  <nav class="switch" aria-label="Client login design">
+    <span>Client login design</span>
+    <a href="client.html">1. Ribbon</a>
+    <a href="client-showcase.html" aria-current="page">2. Showcase</a>
+  </nav>
+
+  <main class="layout">
+    <section class="stage" aria-label="Rewards you can choose">
+      <div class="products"></div>
+      <div class="caption">
+        <div class="caption-text">
+          <p class="name"></p>
+          <p class="points"></p>
+        </div>
+        <div class="controls">
+          <button class="previous" type="button" aria-label="Previous reward"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button>
+          <button class="toggle" type="button" aria-label="Pause slideshow">
+            <svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" pathLength="100"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 7v10M15 7v10"/><path class="play" d="M9 6.500v11l8.500-5.500Z"/></svg>
+          </button>
+          <button class="next" type="button" aria-label="Next reward"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Account access">
+      <div class="panel-main">
+        <img class="logo" src="assets/logo.svg" width="1460" height="1272" alt="Infiniti Rewardz">
+
+        <form id="login" novalidate>
+          <h1>Log in to your rewards</h1>
+          <p class="lead">Your points are ready to spend.</p>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="username" inputmode="email" aria-describedby="email-error">
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="with-action">
+              <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error">
+              <button class="show" type="button" aria-label="Show password" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/>
+                </svg>
+              </button>
+            </div>
+            <p class="error" id="password-error"></p>
+          </div>
+          <p class="status" role="status"></p>
+          <button class="btn" type="submit" disabled>Log In</button>
+          <div class="links">
+            <button class="link" type="button" id="use-demo">Use demo account</button>
+            <button class="link" type="button" id="forgot">Forgot Password?</button>
+          </div>
+        </form>
+
+        <form id="reset" novalidate hidden>
+          <h2>Reset your password</h2>
+          <p class="lead">We'll email you a reset link.</p>
+          <div class="field">
+            <label for="reset-email">Email Address</label>
+            <input id="reset-email" name="email" type="email" autocomplete="username" inputmode="email" aria-describedby="reset-email-error">
+            <p class="error" id="reset-email-error"></p>
+          </div>
+          <p class="status" role="status"></p>
+          <button class="btn" type="submit" disabled>Send Reset Link</button>
+          <div class="links is-single"><button class="link" type="button" id="back">Back to login</button></div>
+        </form>
+
+        <div class="welcome" tabindex="-1" hidden>
+          <h2>Welcome back</h2>
+          <p class="lead account"></p>
+          <p class="balance"></p>
+          <p>points to spend</p>
+          <a class="btn" href="client.html#rewards">Choose a reward</a>
+          <div class="links is-single"><button class="link" type="button" id="logout">Log out</button></div>
+        </div>
+      </div>
+
+      <footer>
+        <a href="index.html">Admin login</a>
+        <p>Copyright 2026 © infinitirewardz. All rights reserved.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    /* ------------------------------------------------------------------
+       DEMO DATA: replace with your real rewards and client login.
+       The demo account is checked in the browser and protects nothing.
+       On a live site, your server must check every login.
+    ------------------------------------------------------------------- */
+    const demo = { email: "client@example.com", password: "Client@123", points: 12500 };
+
+    // Shown in this order. "colour" is the backdrop: keep it light enough for dark text.
+    const products = [
+      { image: "headphones", name: "Wireless Headphones", points: 4200, colour: "#dda88d" },
+      { image: "watch", name: "Gold Watch", points: 7500, colour: "#b3c6ba" },
+      { image: "handbag", name: "Leather Handbag", points: 5200, colour: "#f0cdb9" },
+      { image: "speaker", name: "Smart Speaker", points: 3600, colour: "#a8cfc1" },
+      { image: "perfume", name: "Amber Perfume", points: 2800, colour: "#e2b3a8" },
+      { image: "camera", name: "Classic Camera", points: 8900, colour: "#f0d391" },
+      { image: "suitcase", name: "Cabin Suitcase", points: 6400, colour: "#b0cbe0" },
+      { image: "giftbox", name: "Surprise Gift Box", points: 1500, colour: "#ead6ac" },
+    ];
+    const SECONDS_EACH = 5;
+
+    const api = {
+      async login({ email, password }) {
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        if (email.toLowerCase() !== demo.email || password !== demo.password) throw new Error("Email or password is incorrect.");
+        return { email, points: demo.points };
+      },
+      async resetPassword(values) { await new Promise((resolve) => setTimeout(resolve, 700)); },
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const format = new Intl.NumberFormat("en-IN");
+
+    /* ---------- Showcase ---------- */
+    const stage = $(".stage");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    $(".products").innerHTML = products.map((p) => `<div class="product"><img src="assets/products/${p.image}.webp" width="480" height="480" alt="" draggable="false"></div>`).join("");
+    const slides = [...document.querySelectorAll(".product")];
+    let current = 0;
+    let captionTimer;
+
+    // The ring around the pause button is also the timer
+    const timer = $(".ring circle").animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: SECONDS_EACH * 1000 });
+    let paused = reducedMotion.matches;
+    timer.onfinish = () => go(1);
+
+    function setPaused(value) {
+      paused = value;
+      if (paused) timer.pause();
+      else timer.play();
+      $(".toggle").classList.toggle("is-paused", paused);
+      $(".toggle").setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    }
+
+    function writeCaption() {
+      $(".name").textContent = products[current].name;
+      $(".points").textContent = `${format.format(products[current].points)} points`;
+      $(".caption-text").classList.remove("is-changing");
+    }
+
+    function arrange() {
+      const count = slides.length;
+      slides.forEach((slide, i) => {
+        let slot = (i - current + count) % count; // 0 is in focus, 1 is next, -1 has just passed
+        if (slot > count / 2) slot -= count;
+        slide.dataset.slot = Math.max(-2, Math.min(2, slot));
+      });
+      stage.style.backgroundColor = products[current].colour;
+    }
+
+    function go(step) {
+      current = (current + step + slides.length) % slides.length;
+      arrange();
+      clearTimeout(captionTimer);
+      $(".caption-text").classList.add("is-changing");
+      captionTimer = setTimeout(writeCaption, reducedMotion.matches ? 0 : 450);
+      timer.currentTime = 0;
+      if (!paused) timer.play();
+    }
+
+    $(".previous").addEventListener("click", () => go(-1));
+    $(".next").addEventListener("click", () => go(1));
+    $(".toggle").addEventListener("click", () => setPaused(!paused));
+    reducedMotion.addEventListener("change", () => setPaused(reducedMotion.matches));
+
+    // Swipe the stage, or click a blurred product to bring it into focus
+    let startX = null;
+    stage.addEventListener("pointerdown", (event) => { startX = event.target.closest(".controls") ? null : event.clientX; });
+    window.addEventListener("pointercancel", () => { startX = null; });
+    window.addEventListener("pointerup", (event) => {
+      if (startX === null) return;
+      const moved = event.clientX - startX;
+      startX = null;
+      if (Math.abs(moved) > 40) { go(moved < 0 ? 1 : -1); return; }
+      const slide = event.target.closest?.(".product");
+      const slot = slide && Math.abs(moved) < 8 ? Number(slide.dataset.slot) : 0;
+      if (slot) go(slot);
+    });
+
+    /* ---------- Login and password reset ---------- */
+    const loginForm = $("#login");
+    const resetForm = $("#reset");
+    const welcome = $(".welcome");
+    const savedLogin = { // shared with client.html, so the rewards page opens logged in
+      KEY: "infinitirewardz.client",
+      get() { try { return sessionStorage.getItem(this.KEY); } catch { return null; } },
+      set(email) { try { sessionStorage.setItem(this.KEY, email); } catch { /* storage blocked */ } },
+      clear() { try { sessionStorage.removeItem(this.KEY); } catch { /* storage blocked */ } },
+    };
+
+    function setError(input, message) {
+      $(`#${input.id}-error`).textContent = message;
+      input.setAttribute("aria-invalid", String(Boolean(message)));
+    }
+    function check(input) {
+      const value = input.value.trim();
+      let message = "";
+      if (input.name === "password") message = input.value ? "" : "Enter your password.";
+      else if (!value) message = "Enter your email address.";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = "Enter a valid email, like name@example.com.";
+      setError(input, message);
+      return !message;
+    }
+    function setStatus(form, message, isError = false) {
+      const status = form.querySelector(".status");
+      status.textContent = message;
+      status.classList.toggle("is-error", isError);
+    }
+    function show(view) {
+      [loginForm, resetForm, welcome].forEach((el) => { el.hidden = el !== view; });
+      [loginForm, resetForm].forEach((form) => {
+        setStatus(form, "");
+        form.querySelectorAll("input").forEach((input) => setError(input, ""));
+      });
+    }
+    function showWelcome(client) {
+      $(".account").textContent = client.email;
+      $(".balance").textContent = format.format(client.points);
+      show(welcome);
+    }
+    function showPassword(visible) {
+      $("#password").type = visible ? "text" : "password";
+      $(".show").setAttribute("aria-pressed", String(visible));
+    }
+
+    function connect(form, action) {
+      const submit = form.querySelector("[type=submit]");
+      const inputs = [...form.querySelectorAll("input")];
+      const links = form.querySelectorAll(".link");
+      const label = submit.textContent;
+      inputs.forEach((input) => input.addEventListener("input", () => {
+        if (input.getAttribute("aria-invalid") === "true") check(input);
+      }));
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        setStatus(form, "");
+        const invalid = inputs.filter((input) => !check(input));
+        if (invalid.length) { invalid[0].focus(); return; }
+        submit.disabled = true;
+        submit.textContent = "Please wait…";
+        links.forEach((link) => { link.disabled = true; });
+        try {
+          await action();
+        } catch (error) {
+          setStatus(form, error.message || "Something went wrong. Please try again.", true);
+        } finally {
+          submit.disabled = false;
+          submit.textContent = label;
+          links.forEach((link) => { link.disabled = false; });
+        }
+      });
+      submit.disabled = false; // off until now, so details are never sent in the page address
+    }
+
+    connect(loginForm, async () => {
+      const client = await api.login({ email: $("#email").value.trim(), password: $("#password").value });
+      savedLogin.set(client.email);
+      loginForm.reset();
+      showPassword(false);
+      showWelcome(client);
+      welcome.focus({ preventScroll: true });
+    });
+    connect(resetForm, async () => {
+      await api.resetPassword({ email: $("#reset-email").value.trim() });
+      setStatus(resetForm, "If that email has an account, a reset link is on its way.");
+    });
+
+    $(".show").addEventListener("click", () => showPassword($("#password").type === "password"));
+    $("#use-demo").addEventListener("click", () => {
+      $("#email").value = demo.email;
+      $("#password").value = demo.password;
+      loginForm.querySelectorAll("input").forEach(check);
+      setStatus(loginForm, "");
+      loginForm.querySelector("[type=submit]").focus();
+    });
+    $("#forgot").addEventListener("click", () => {
+      $("#reset-email").value = $("#email").value;
+      show(resetForm);
+      $("#reset-email").focus();
+    });
+    $("#back").addEventListener("click", () => { show(loginForm); $("#email").focus(); });
+    $("#logout").addEventListener("click", () => { savedLogin.clear(); show(loginForm); $("#email").focus(); });
+
+    /* ---------- Start ---------- */
+    arrange();
+    writeCaption();
+    setPaused(paused);
+    // Also runs when the Back button returns here, in case the client logged out on the rewards page
+    window.addEventListener("pageshow", () => {
+      const email = savedLogin.get();
+      if (email) showWelcome({ email, points: demo.points });
+      else if (!welcome.hidden) show(loginForm);
+    });
+  </script>
+</body>
+</html>
