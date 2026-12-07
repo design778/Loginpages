@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard | Infiniti Rewardz</title>
+  <meta name="theme-color" content="#1c170e">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+  <script src="session.js"></script>
+  <script>session.require();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- Icons, used as <svg><use href="#i-name"></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2.5 20c0-3.6 2.9-6 6.500-6s6.500 2.400 6.500 6M17 8h5M17 12h5M18.500 16H22"/></symbol>
+    <symbol id="i-clients" viewBox="0 0 24 24"><rect x="3" y="7.500" width="18" height="12.500" rx="2"/><path d="M8.500 7.500V5.500A1.500 1.500 0 0 1 10 4h4a1.500 1.500 0 0 1 1.500 1.500v2M3 13h18M12 11.500v3"/></symbol>
+    <symbol id="i-products" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.500"/><path d="M4.500 9v9.500A1.500 1.500 0 0 0 6 20h12a1.500 1.500 0 0 0 1.500-1.500V9M9.500 13h5"/></symbol>
+    <symbol id="i-reports" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="2"/><path d="M7.500 15l3-3.500 2.500 2 3.500-4.500"/></symbol>
+    <symbol id="i-stores" viewBox="0 0 24 24"><path d="M5 4h14l2 5.500a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM4.500 12.500V20h15v-7.500M9.500 20v-4.500h5V20"/></symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3.500 6H5M3.500 12H5M3.500 18H5"/></symbol>
+    <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.500" cy="9" r="1.500"/><path d="M4 18l5.500-5 3.500 3 3-2.500 4.500 4"/></symbol>
+    <symbol id="i-taxes" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/></symbol>
+    <symbol id="i-shipping" viewBox="0 0 24 24"><path d="M5 17H2.500V6H14v11H9.500M14 9.500h4l3.500 4V17h-2M14 17h1"/><circle cx="7.200" cy="17.500" r="2"/><circle cx="17.200" cy="17.500" r="2"/></symbol>
+    <symbol id="i-points" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l1.500 3.200 3.500.4-2.600 2.400.7 3.500-3.100-1.800-3.100 1.800.7-3.500L7 10.600l3.500-.4Z"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3.500h14v17l-2.300-1.600-2.400 1.600-2.300-1.600-2.300 1.600-2.400-1.600L5 20.500ZM8.500 8.500h7M8.500 12.500h7"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L6 20.500l3.500-1 2 2 .5-3 .5 3 2-2 3.500 1-2.500-7"/><circle cx="12" cy="9" r="2"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6.500 19c0-3.200 2.300-5.500 5.500-5.500s5.500 2.300 5.500 5.500ZM2 17c0-1.800 1-3 2.800-3M22 17c0-1.800-1-3-2.800-3"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="4.500" y="5" width="15" height="16" rx="2.500"/><rect x="8.500" y="3" width="7" height="4" rx="1.200"/><path d="M8.500 14l2.500 2.500 4.500-5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2.800l8.500 4.700v9L12 21.200l-8.500-4.700v-9ZM3.500 7.500L12 12l8.500-4.500M12 12v9.200M7.700 5.200l8.500 4.600"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10ZM10 20a2.200 2.200 0 0 0 4 0"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4H6.500A1.500 1.500 0 0 0 5 5.500v13A1.500 1.500 0 0 0 6.500 20H14M10 12h11M17.500 8.500L21 12l-3.500 3.500"/></symbol>
+  </svg>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <div class="sidebar-head">
+      <a class="brand" href="#/dashboard"><img src="assets/emblem.svg" width="1460" height="764" alt="Infiniti Rewardz"></a>
+      <button class="icon-btn collapse" type="button" aria-label="Collapse menu" aria-expanded="true" aria-controls="sidebar">
+        <svg aria-hidden="true"><use href="#i-grid"/></svg>
+      </button>
+    </div>
+    <nav><ul class="nav"></ul></nav>
+  </aside>
+  <div class="scrim" hidden></div>
+
+  <div class="page">
+    <header class="topbar">
+      <button class="icon-btn open-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <h1>Dashboard</h1>
+      <span class="demo-tag">Demo<span> data</span></span>
+
+      <div class="menu">
+        <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-label="Notifications">
+          <svg aria-hidden="true"><use href="#i-bell"/></svg>
+        </button>
+        <div class="popover" hidden><p class="empty-note">No new notifications.</p></div>
+      </div>
+
+      <div class="menu">
+        <button class="profile" type="button" data-menu aria-expanded="false" aria-label="Account menu for Master">
+          <span class="avatar" aria-hidden="true">M</span>
+          <span class="who"><strong>Master</strong><small>Master</small></span>
+          <svg class="caret" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="popover" hidden>
+          <p class="signed-in">Logged in as <strong class="account"></strong></p>
+          <button class="menu-item logout" type="button"><svg aria-hidden="true"><use href="#i-logout"/></svg>Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid" id="dashboard-view">
+        <section class="stats" aria-label="Totals"></section>
+
+        <section class="panel status-panel" aria-labelledby="status-title">
+          <div class="panel-head">
+            <h2 id="status-title">Order Status</h2>
+            <select class="filter" id="status-filter" aria-label="Filter order status by period"></select>
+          </div>
+          <div class="statuses" aria-live="polite"></div>
+        </section>
+
+        <section class="panel revenue-panel" aria-labelledby="revenue-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="revenue-title">Average Revenue</h2>
+              <p class="sub">Per month, in rupees</p>
+            </div>
+            <div class="menu">
+              <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-label="Chart options">
+                <svg aria-hidden="true"><use href="#i-menu"/></svg>
+              </button>
+              <div class="popover" hidden>
+                <button class="menu-item toggle-table" type="button">View as table</button>
+                <button class="menu-item download-csv" type="button">Download CSV</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart" tabindex="0" role="group" aria-label="Average revenue line chart. Use the left and right arrow keys to read each month.">
+            <svg class="plot" aria-hidden="true"></svg>
+            <div class="tooltip" role="status" hidden></div>
+          </div>
+          <div class="table-wrap revenue-table" tabindex="0" role="region" aria-label="Average revenue table" hidden></div>
+        </section>
+
+        <section class="panel stores-panel" aria-labelledby="stores-title">
+          <div class="panel-head">
+            <h2 id="stores-title">Top Stores</h2>
+            <select class="filter" id="stores-filter" aria-label="Filter top stores by period"></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Store Name</th><th scope="col" class="num">Orders</th><th scope="col" class="num">Earning</th></tr></thead>
+              <tbody class="stores"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel placeholder" id="placeholder-view" hidden>
+        <img src="assets/emblem.svg" width="1460" height="764" alt="">
+        <h2></h2>
+        <p>This page isn't part of the demo yet.</p>
+        <a class="btn" href="#/dashboard">Back to Dashboard</a>
+      </section>
+    </main>
+
+    <footer>Copyright 2026 © infinitirewardz</footer>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

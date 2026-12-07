@@ -226,6 +226,8 @@ h1 {
 }
 .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+.demo-hint { margin: 10px 0 -10px; text-align: center; font-size: .9375rem; color: var(--muted); }
+
 /* ---------- Status and buttons ---------- */
 .status { margin: 0 0 14px; font-size: .9375rem; font-weight: 500; color: var(--success); }
 .status.is-error { color: var(--error); }

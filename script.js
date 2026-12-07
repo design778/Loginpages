@@ -16,10 +16,21 @@
 ------------------------------------------------------------------- */
 const demoDelay = () => new Promise((resolve) => setTimeout(resolve, 800));
 
+// Demo account. Delete this when you connect your server: anyone can read it here.
+const demo = { email: "demo@example.com", password: "Demo@123", mobile: "9876543210", code: "123456" };
+
 const api = {
-  async login(values) { await demoDelay(); },
+  async login({ email, password }) {
+    await demoDelay();
+    if (email.toLowerCase() !== demo.email || password !== demo.password) {
+      throw new Error("Email or password is incorrect.");
+    }
+  },
   async sendCode(values) { await demoDelay(); },
-  async verifyCode(values) { await demoDelay(); },
+  async verifyCode({ code }) {
+    await demoDelay();
+    if (code !== demo.code) throw new Error("That code is incorrect.");
+  },
   async resetPassword(values) { await demoDelay(); },
 };
 
@@ -101,7 +112,9 @@ const actions = {
     };
     await api.login(values);
     storage.set(values.remember ? values.email : "");
-    setStatus(form, "You're logged in.");
+    form.elements.password.value = "";
+    setStatus(form, "You're logged in. Opening your dashboard…");
+    session.start(values.email);
   },
   async mobile(form) {
     const mobile = valueOf(form.elements.mobile);
@@ -111,11 +124,10 @@ const actions = {
     showView("code");
   },
   async code(form) {
-    await api.verifyCode({
-      mobile: valueOf(viewNamed("mobile").elements.mobile),
-      code: valueOf(form.elements.code),
-    });
-    setStatus(form, "You're logged in.");
+    const mobile = valueOf(viewNamed("mobile").elements.mobile);
+    await api.verifyCode({ mobile, code: valueOf(form.elements.code) });
+    setStatus(form, "You're logged in. Opening your dashboard…");
+    session.start(mobile);
   },
   async forgot(form) {
     await api.resetPassword({ email: valueOf(form.elements.email) });
@@ -168,6 +180,19 @@ document.querySelectorAll("[data-go]").forEach((button) => {
       viewNamed("forgot").elements.email.value = loginForm.elements.email.value;
     }
     showView(button.dataset.go);
+  });
+});
+
+/* ---------- Demo buttons: fill in the demo details ---------- */
+document.querySelectorAll("[data-demo]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const form = button.closest("form");
+    fieldsOf(form).forEach((input) => {
+      input.value = demo[input.name];
+      validate(input);
+    });
+    setStatus(form, "");
+    form.querySelector("[type=submit]").focus();
   });
 });
 
