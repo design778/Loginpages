@@ -87,7 +87,7 @@
           </div>
 
           <p class="status" role="status"></p>
-          <button class="btn primary" type="submit">Log In</button>
+          <button class="btn primary" type="submit" disabled>Log In</button>
           <button class="btn secondary" type="button" data-go="mobile">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>
@@ -112,7 +112,7 @@
           </div>
 
           <p class="status" role="status"></p>
-          <button class="btn primary" type="submit">Send Code</button>
+          <button class="btn primary" type="submit" disabled>Send Code</button>
           <button class="btn secondary" type="button" data-go="login">Login With Email</button>
           <p class="demo-hint">Just looking? <button class="link" type="button" data-demo>Use demo number</button></p>
         </form>
@@ -132,7 +132,7 @@
           </div>
 
           <p class="status" role="status"></p>
-          <button class="btn primary" type="submit">Log In</button>
+          <button class="btn primary" type="submit" disabled>Log In</button>
           <button class="btn secondary" type="button" data-go="mobile">Change Mobile Number</button>
           <p class="demo-hint">No text is sent in this demo. <button class="link" type="button" data-demo>Use demo code</button></p>
         </form>
@@ -152,14 +152,22 @@
           </div>
 
           <p class="status" role="status"></p>
-          <button class="btn primary" type="submit">Send Reset Link</button>
+          <button class="btn primary" type="submit" disabled>Send Reset Link</button>
           <button class="btn secondary" type="button" data-go="login">Back to Login</button>
         </form>
       </section>
     </div>
   </main>
 
-  <script src="session.js"></script>
-  <script src="script.js"></script>
+  <!-- The Log In buttons stay off until both scripts load, so details are never sent in the page address -->
+  <script>
+    function fileMissing(script) {
+      const status = document.querySelector(".status");
+      status.textContent = "Login can't start because " + script.getAttribute("src") + " didn't load. Check that it was uploaded next to index.html.";
+      status.classList.add("is-error");
+    }
+  </script>
+  <script src="session.js" onerror="fileMissing(this)"></script>
+  <script src="script.js" onerror="fileMissing(this)"></script>
 </body>
 </html>

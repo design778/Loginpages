@@ -204,6 +204,11 @@ reveal.addEventListener("click", () => {
   reveal.setAttribute("aria-pressed", String(show));
 });
 
+/* ---------- Everything is ready: turn the submit buttons on ---------- */
+if (typeof session !== "undefined") {
+  document.querySelectorAll(".view [type=submit]").forEach((button) => { button.disabled = false; });
+}
+
 /* ---------- Background: a ribbon of fine lines echoing the logo ---------- */
 (function drawRibbon() {
   const svg = document.querySelector(".ribbon");
