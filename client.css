@@ -152,11 +152,11 @@ button { cursor: pointer; }
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 400px;
+  max-width: 360px;
   margin: 8px auto 0;
-  padding: 28px 24px 18px;
+  padding: 24px 22px 12px;
   border: 1px solid rgb(248 226 160 / .45);
-  border-radius: 26px;
+  border-radius: 22px;
   background: rgb(var(--glass-2)); /* fallback without glass */
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 36px 70px -24px rgb(0 0 0 / .85);
 }
@@ -170,18 +170,18 @@ button { cursor: pointer; }
 @media (prefers-reduced-transparency: reduce) {
   .card { background: rgb(var(--glass-2)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-.card :is(h1, h2) { font: 400 1.75rem/1.15 var(--display); text-wrap: balance; }
-.lead { margin: 6px 0 18px; color: var(--soft); }
+.card :is(h1, h2) { font: 400 1.5rem/1.2 var(--display); text-wrap: balance; }
+.lead { margin: 4px 0 16px; color: var(--soft); font-size: .9375rem; }
 
 .field { margin-bottom: 14px; }
-.field label { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 500; }
+.field label { display: block; margin-bottom: 5px; font-size: .875rem; font-weight: 500; }
 .field input {
   display: block;
   width: 100%;
-  height: 50px;
-  padding: 0 15px;
+  height: 44px;
+  padding: 0 13px;
   border: 1px solid rgb(248 226 160 / .45);
-  border-radius: 13px;
+  border-radius: 10px;
   background: rgb(0 0 0 / .34);
   color: #fff;
   transition: border-color .15s, background-color .15s;
@@ -192,12 +192,13 @@ button { cursor: pointer; }
 .field input:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; box-shadow: inset 0 0 0 50px var(--deep); }
 .field input::-ms-reveal { display: none; }
 .with-action { position: relative; }
-.with-action input { padding-right: 56px; }
-.show { position: absolute; right: 4px; top: 3px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--gold-light); }
+.with-action input { padding-right: 48px; }
+.show { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--gold-light); }
+.show .icon { width: 20px; height: 20px; }
 .show:hover { color: #fff; }
 .show[aria-pressed="false"] .slash { display: none; }
-.error { margin-top: 6px; color: #ffcabf; font-size: .9375rem; }
-.status { margin-bottom: 12px; color: #c9efd2; }
+.error { margin-top: 6px; color: #ffcabf; font-size: .875rem; }
+.status { margin-bottom: 12px; font-size: .9375rem; color: #c9efd2; }
 .status.is-error { color: #ffcabf; }
 :is(.error, .status):empty { display: none; }
 
@@ -217,6 +218,7 @@ button { cursor: pointer; }
   transition: transform .15s, background-color .15s;
 }
 .btn:active:enabled, a.btn:active { transform: scale(.985); }
+.card .btn { min-height: 46px; border-radius: 10px; }
 .gold { background: linear-gradient(180deg, #f3d97f, #cfa23a); color: #231a05; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 14px 26px -14px #000; }
 .gold::after { /* shine on hover */
   content: "";
@@ -229,8 +231,8 @@ button { cursor: pointer; }
 .gold:hover::after { transform: translateX(370%); }
 .gold:disabled { opacity: .65; cursor: not-allowed; }
 .gold.is-busy { cursor: progress; }
-.links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: 8px; }
-.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--gold-light); font-size: .9375rem; font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: 4px; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--gold-light); font-size: .875rem; font-weight: 500; }
 .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Member card, shown after login */
@@ -381,7 +383,7 @@ footer { border-top: 1px solid rgb(217 178 69 / .35); background: var(--deep); c
   .brand { gap: 10px; font-size: 1.125rem; }
   .brand img { width: 54px; }
   .to-rewards { display: none; }
-  .card { padding: 24px 18px 14px; }
+  .card { padding: 20px 18px 10px; }
   .themes legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .product h3 { font-size: 1rem; }
 }
@@ -417,7 +419,7 @@ footer { border-top: 1px solid rgb(217 178 69 / .35); background: var(--deep); c
   .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stage { display: grid; place-items: center; min-height: max(590px, calc(100vh - var(--head) - 40px)); padding: 16px 24px 72px; }
   .orbit { position: absolute; inset: 0 0 56px; height: auto; margin: 0; } /* leaves room for the tools below */
-  .card { width: 384px; margin: 0; }
+  .card { width: 360px; margin: 0; }
   .lobe {
     display: block;
     position: absolute;
@@ -431,6 +433,9 @@ footer { border-top: 1px solid rgb(217 178 69 / .35); background: var(--deep); c
   }
   .lobe-left { left: calc(50% - var(--lobe, 380px)); }
 }
+
+/* Phones keep 16px text in fields, so they do not zoom in on them */
+@media (hover: hover) and (pointer: fine) { .field input, .card .btn { font-size: .9375rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

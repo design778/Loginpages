@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Log in | Infiniti Rewardz</title>
   <meta name="description" content="Log in to your Infiniti Rewardz account.">
-  <meta name="theme-color" content="#fffdf8">
+  <meta name="theme-color" content="#fffdf8" data-night="#12100b">
+  <script src="admin-theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,9 +17,16 @@
   <!-- Gold ribbon lines, drawn by script.js -->
   <svg class="ribbon" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
+  <div class="site-top">
+    <button class="theme-toggle" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></g></svg>
+      <span>Night mode</span>
+    </button>
+  </div>
+
   <main class="layout">
     <div class="scene">
-      <img src="assets/logo.svg" width="1460" height="1272" alt="Infiniti Rewardz">
+      <img src="assets/logo.svg" data-night="assets/logo-night.svg" width="1460" height="1272" alt="Infiniti Rewardz">
     </div>
 
     <div class="card-wrap">
@@ -46,7 +54,7 @@
       </svg>
 
       <section class="card" aria-label="Account access">
-        <img class="logo" src="assets/logo.svg" width="1460" height="1272" alt="Infiniti Rewardz">
+        <img class="logo" src="assets/logo.svg" data-night="assets/logo-night.svg" width="1460" height="1272" alt="Infiniti Rewardz">
 
         <!-- Email login -->
         <form class="view" data-view="login" novalidate>

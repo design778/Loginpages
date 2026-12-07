@@ -39,7 +39,7 @@ The demo client has 12,500 points. Anyone can browse the rewards, but redeeming 
 
 **Client login, design 2 (`client-showcase.html`)**
 - Rewards coming into focus one after another, with the backdrop colour changing to suit each one
-- Previous, pause and next buttons, swiping, and clicking a blurred reward to bring it forward
+- Rewards change automatically. Swiping, or clicking a blurred reward, also brings it forward
 - Login, Forgot Password and the welcome screen with the points balance
 
 **Client page, design 1 (`client.html`)**
@@ -49,6 +49,10 @@ The demo client has 12,500 points. Anyone can browse the rewards, but redeeming 
 - Quick view, opened by clicking a picture
 - Redeeming a reward, undoing it, and the message when there are not enough points
 - Layout on a computer, tablet and phone
+
+**Admin day and night themes**
+- The **Night mode** / **Day mode** button at the top right of the login page, and the moon or sun button at the top of the dashboard
+- The choice is remembered and used on both pages. Day is the starting theme. The client pages are not affected.
 
 **Login page**
 - Logo, gold background and glass-effect form
@@ -70,7 +74,7 @@ The demo client has 12,500 points. Anyone can browse the rewards, but redeeming 
 - **Numbers:** the totals, all-time order status and store figures match the current dashboard screenshot. The other filter periods use sample or repeated figures. The revenue chart is estimated from the screenshot.
 - **Rewards:** the products, pictures and point prices on the client page are samples.
 - **Menu pages:** only Dashboard is built. The other menu items open a placeholder page, and the submenu names are suggestions.
-- **Logo:** it was redrawn from a screenshot. Please compare it with the official logo, or supply the original SVG to replace `assets/logo.svg`, `assets/emblem.svg` and `assets/emblem-flow.svg`. The flowing light is built into `logo.svg` and `emblem-flow.svg`, so it would need to be added to the new files.
+- **Logo:** it was redrawn from a screenshot. Please compare it with the official logo, or supply the original SVG to replace `assets/logo.svg`, `assets/logo-night.svg` (the same logo with light lettering), `assets/emblem.svg` and `assets/emblem-flow.svg`. The flowing light is built into `logo.svg` and `emblem-flow.svg`, so it would need to be added to the new files.
 
 ## Needed before launch
 
