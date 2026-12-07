@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Log in | Infiniti Rewardz</title>
+  <meta name="description" content="Log in to your Infiniti Rewardz account.">
+  <meta name="theme-color" content="#fffdf8">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Gold ribbon lines, drawn by script.js -->
+  <svg class="ribbon" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+  <main class="layout">
+    <div class="scene">
+      <img src="assets/logo.svg" width="1460" height="1272" alt="Infiniti Rewardz">
+    </div>
+
+    <div class="card-wrap">
+      <!-- Gold silk behind the glass card -->
+      <svg class="silk" viewBox="0 0 700 800" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="silk-a" gradientUnits="userSpaceOnUse" x1="10" y1="700" x2="690" y2="90">
+            <stop offset="0" stop-color="#b57d1a"/><stop offset=".2" stop-color="#f3da78"/>
+            <stop offset=".42" stop-color="#c9992c"/><stop offset=".62" stop-color="#f7e48c"/>
+            <stop offset=".84" stop-color="#d9b245"/><stop offset="1" stop-color="#a86c12"/>
+          </linearGradient>
+          <linearGradient id="silk-b" gradientUnits="userSpaceOnUse" x1="60" y1="720" x2="690" y2="120">
+            <stop offset="0" stop-color="#e9cb66"/><stop offset=".25" stop-color="#a86c12"/>
+            <stop offset=".5" stop-color="#d9b245"/><stop offset=".75" stop-color="#93590c"/>
+            <stop offset="1" stop-color="#e2bb4c"/>
+          </linearGradient>
+          <linearGradient id="silk-c" gradientUnits="userSpaceOnUse" x1="110" y1="440" x2="480" y2="90">
+            <stop offset="0" stop-color="#d9b245"/><stop offset=".5" stop-color="#f9ebb0"/>
+            <stop offset="1" stop-color="#c9992c"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#silk-c)" d="M112 400C120 170 290 30 500 92C370 104 262 200 214 360C184 470 108 520 112 400Z"/>
+        <path fill="url(#silk-b)" d="M60 690C230 830 430 690 490 470C540 290 580 110 690 90C632 150 668 340 612 500C532 730 240 860 60 690Z"/>
+        <path fill="url(#silk-a)" d="M10 600C150 750 290 610 350 430C410 240 500 40 690 90C580 110 540 290 490 470C430 690 190 840 10 600Z"/>
+      </svg>
+
+      <section class="card" aria-label="Account access">
+        <img class="logo" src="assets/logo.svg" width="1460" height="1272" alt="Infiniti Rewardz">
+
+        <!-- Email login -->
+        <form class="view" data-view="login" novalidate>
+          <h1>Welcome to Infiniti Rewardz</h1>
+          <p class="lead">Log in to your account</p>
+
+          <div class="field">
+            <div class="control">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" autocomplete="username" inputmode="email"
+                     required aria-describedby="email-error">
+            </div>
+            <p class="error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <div class="control has-action">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password"
+                     required aria-describedby="password-error">
+              <button class="reveal" type="button" aria-label="Show password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path class="slash" d="M4 4l16 16"/>
+                </svg>
+              </button>
+            </div>
+            <p class="error" id="password-error"></p>
+          </div>
+
+          <div class="options">
+            <label class="check">
+              <input type="checkbox" name="remember">
+              <span>Remember me</span>
+            </label>
+            <button class="link" type="button" data-go="forgot">Forgot Password?</button>
+          </div>
+
+          <p class="status" role="status"></p>
+          <button class="btn primary" type="submit">Log In</button>
+          <button class="btn secondary" type="button" data-go="mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>
+            </svg>
+            Login With Mobile Number
+          </button>
+        </form>
+
+        <!-- Mobile number -->
+        <form class="view" data-view="mobile" novalidate hidden>
+          <h1>Log in with your mobile</h1>
+          <p class="lead">We'll text you a 6-digit code</p>
+
+          <div class="field">
+            <div class="control">
+              <label for="mobile">Mobile Number</label>
+              <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel"
+                     required aria-describedby="mobile-error">
+            </div>
+            <p class="error" id="mobile-error"></p>
+          </div>
+
+          <p class="status" role="status"></p>
+          <button class="btn primary" type="submit">Send Code</button>
+          <button class="btn secondary" type="button" data-go="login">Login With Email</button>
+        </form>
+
+        <!-- One-time code -->
+        <form class="view" data-view="code" novalidate hidden>
+          <h1>Enter your code</h1>
+          <p class="lead">Sent to <span class="sent-to"></span></p>
+
+          <div class="field">
+            <div class="control">
+              <label for="code">6-digit code</label>
+              <input class="code" id="code" name="code" type="text" autocomplete="one-time-code"
+                     inputmode="numeric" maxlength="6" required aria-describedby="code-error">
+            </div>
+            <p class="error" id="code-error"></p>
+          </div>
+
+          <p class="status" role="status"></p>
+          <button class="btn primary" type="submit">Log In</button>
+          <button class="btn secondary" type="button" data-go="mobile">Change Mobile Number</button>
+        </form>
+
+        <!-- Forgot password -->
+        <form class="view" data-view="forgot" novalidate hidden>
+          <h1>Reset your password</h1>
+          <p class="lead">We'll email you a reset link</p>
+
+          <div class="field">
+            <div class="control">
+              <label for="reset-email">Email Address</label>
+              <input id="reset-email" name="email" type="email" autocomplete="username" inputmode="email"
+                     required aria-describedby="reset-email-error">
+            </div>
+            <p class="error" id="reset-email-error"></p>
+          </div>
+
+          <p class="status" role="status"></p>
+          <button class="btn primary" type="submit">Send Reset Link</button>
+          <button class="btn secondary" type="button" data-go="login">Back to Login</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
